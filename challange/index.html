@@ -1,0 +1,606 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palestine Governorates - Midterm Challenge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #1a73e8;
+            --secondary-color: #34a853;
+            --accent-color: #fbbc05;
+            --dark-color: #202124;
+            --light-color: #f8f9fa;
+            --palestine-red: #ce1126;
+            --palestine-green: #007a3d;
+            --palestine-black: #000000;
+            --palestine-white: #ffffff;
+        }
+
+        body {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800"><rect width="1200" height="266.67" fill="%23007a3d" y="0"/><rect width="1200" height="266.67" fill="%23ffffff" y="266.67"/><rect width="1200" height="266.67" fill="%230071b8" y="533.33"/><path fill="%23ce1126" d="M0,0 L600,400 L0,800 Z"/></svg>');
+            background-size: cover;
+            background-attachment: fixed;
+            color: var(--dark-color);
+            line-height: 1.6;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800"><rect width="1200" height="266.67" fill="%23007a3d" y="0"/><rect width="1200" height="266.67" fill="%23ffffff" y="266.67"/><rect width="1200" height="266.67" fill="%230071b8" y="533.33"/><path fill="%23ce1126" d="M0,0 L600,400 L0,800 Z"/></svg>');
+            background-size: cover;
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header and Navigation */
+        header {
+            background: linear-gradient(135deg, var(--palestine-green) 0%, var(--palestine-black) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-menu li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+        }
+
+        .nav-menu li a:hover {
+            color: var(--accent-color);
+        }
+
+        .tab-bar {
+            display: none;
+            justify-content: space-around;
+            background-color: var(--palestine-black);
+            padding: 0.5rem 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            z-index: 90;
+        }
+
+        .tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            font-size: 0.8rem;
+        }
+
+        .tab-item i {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .hamburger-menu {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 25px;
+            cursor: pointer;
+        }
+
+        .hamburger-menu span {
+            height: 3px;
+            width: 100%;
+            background-color: white;
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7));
+            background-size: cover;
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--palestine-red);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #a50e20;
+        }
+
+        /* Cards Section */
+        .cards-section {
+            padding: 4rem 0;
+            background-color: rgba(240, 242, 245, 0.9);
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: var(--palestine-green);
+            font-size: 2rem;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--palestine-green) 0%, var(--palestine-black) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--palestine-black);
+        }
+
+        .card-desc {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Form */
+        .contact-section {
+            padding: 4rem 0;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background-color: var(--palestine-green);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background-color: #00612e;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--palestine-black);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            border-radius: 10px 10px 0 0;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Go to top button */
+        .go-to-top {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            background-color: var(--palestine-red);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s;
+            z-index: 99;
+        }
+
+        .go-to-top:hover {
+            background-color: #a50e20;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .tab-bar {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .tab-bar {
+                display: none;
+            }
+            
+            .hamburger-menu {
+                display: flex;
+            }
+            
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .go-to-top {
+                bottom: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-svg">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="100" height="100" fill="#007a3d" />
+                        <path d="M0,0 L100,100 M100,0 L0,100" stroke="#ce1126" stroke-width="10" />
+                        <circle cx="50" cy="50" r="20" fill="#000000" />
+                        <circle cx="50" cy="50" r="15" fill="#ffffff" />
+                    </svg>
+                </div>
+                <div class="logo-text">Palestine</div>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#top">Top</a></li>
+                    <li><a href="#introduction">Introduction</a></li>
+                    <li><a href="#palestine">Palestine</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#bottom">Bottom</a></li>
+                </ul>
+            </nav>
+            
+            <div class="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Tab Bar for Tablets -->
+    <div class="tab-bar">
+        <a href="#top" class="tab-item">
+            <i class="fas fa-home"></i>
+            <span>Top</span>
+        </a>
+        <a href="#introduction" class="tab-item">
+            <i class="fas fa-info-circle"></i>
+            <span>Intro</span>
+        </a>
+        <a href="#palestine" class="tab-item">
+            <i class="fas fa-map-marked-alt"></i>
+            <span>Palestine</span>
+        </a>
+        <a href="#contact" class="tab-item">
+            <i class="fas fa-envelope"></i>
+            <span>Contact</span>
+        </a>
+        <a href="#bottom" class="tab-item">
+            <i class="fas fa-arrow-down"></i>
+            <span>Bottom</span>
+        </a>
+    </div>
+
+    <div class="container">
+        <!-- Hero Section (Build your mindset) -->
+        <section id="introduction" class="hero">
+            <h1>Build Your Mindset</h1>
+            <p>Discover the rich history, culture, and beauty of Palestine through its diverse governorates. Each region has its own unique story to tell and heritage to share with the world.</p>
+            <a href="#palestine" class="btn">Explore Governorates</a>
+        </section>
+
+        <!-- Cards Section -->
+        <section id="palestine" class="cards-section">
+            <h2 class="section-title">Palestine Governorates</h2>
+            <div class="cards-container">
+                <!-- Governorate Cards -->
+                <div class="card">
+                 <div class="card-img">
+        <img src="Bethlehem.jpg" alt="Bethlehem">
+    </div>
+    <div class="card-content">
+       
+        <h3 class="card-title">Bethlehem</h3>
+        <p class="card-desc">
+            Known as the birthplace of Jesus Christ, Bethlehem is a significant religious
+            and historical city with a rich cultural heritage.
+        </p>
+    </div>
+                </div>
+                
+                <div class="card">
+                 <div class="card-img">
+        <img src="Hebron.jpg" alt="Hebron">
+    </div>
+    <div class="card-content">
+        <h3 class="card-title">Hebron</h3>
+                        <p class="card-desc">Famous for its glassblowing and pottery industries, Hebron is one of the oldest continuously inhabited cities in the world.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-img">
+        <img src="Jenin.jpg" alt="Jenin">
+    </div>
+    <div class="card-content">
+        <h3 class="card-title">Jenin</h3>
+                        <p class="card-desc">Located in the northern West Bank, Jenin is known for its fertile land and agricultural production.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                     <div class="card-img">
+        <img src="Jericho.jpg" alt="Jericho">
+    </div>
+    <div class="card-content">
+        <h3 class="card-title">Jericho</h3>
+                        <p class="card-desc">One of the oldest inhabited cities in the world, Jericho is located near the Jordan River in the West Bank.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                      <div class="card-img">
+        <img src="Nablus.jpg" alt="Nablus">
+    </div>
+    <div class="card-content">
+        <h3 class="card-title">Nablus</h3>
+                        <p class="card-desc">Known for its old city and traditional soap production, Nablus is a major commercial and cultural center.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                     <div class="card-img">
+        <img src="Qalqilya.jpg" alt="Qalqilya">
+    </div>
+    <div class="card-content">
+        <h3 class="card-title">Qalqilya</h3>
+                        <p class="card-desc">Surrounded by the Israeli separation barrier, Qalqilya is known for its zoo and agricultural production.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form -->
+        <section id="contact" class="contact-section">
+            <h2 class="section-title">Contact Me</h2>
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="number" id="phone" name="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" pattern="[a-z0-9._%+-]+@ftu\.ac\.th$" title="Please enter a valid ftu.ac.th email address" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="secret">Secret Word</label>
+                    <input type="password" id="secret" name="secret" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$" title="Must contain at least 8 characters, one uppercase, one lowercase, one number and one special character" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer id="bottom">
+        <div class="container footer-content">
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p>&copy; 2023 Palestine Governorates. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Go to top button -->
+    <a href="#top" class="go-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+        // Simple JavaScript for responsive navigation
+        document.querySelector('.hamburger-menu').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('show');
+        });
+    </script>
+</body>
+</html>
